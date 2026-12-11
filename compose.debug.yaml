@@ -1,5 +1,0 @@
-services:
-  lg1movieticketbooking:
-    command: ["node", "--inspect=0.0.0.0:9229", "server.js"]
-    ports:
-      - "127.0.0.1:9229:9229"

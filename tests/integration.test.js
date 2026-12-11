@@ -2,14 +2,13 @@
  * Integration test suite for the Movie Ticket Booking System.
  *
  * These tests run against an in-memory MongoDB replica set, which is required
- * because multi-seat booking uses real MongoDB transactions. Set
- * MONGODB_URI to a disposable Atlas database to run the same suite against
- * Atlas instead (see README).
+ * because multi-seat booking uses real MongoDB transactions. The suite
+ * never connects to the application's configured database.
  *
  * Run with: npm test
  */
 process.env.NODE_ENV = 'test';
-process.env.JWT_SECRET = 'test-only-secret-that-is-long-enough-for-hs256-signing';
+process.env.JWT_SECRET = require('node:crypto').randomBytes(48).toString('hex');
 process.env.RATE_LIMIT_MAX = '10000';
 process.env.AUTH_RATE_LIMIT_MAX = '10000';
 
@@ -53,7 +52,7 @@ async function registerUser(overrides = {}) {
 
 async function createAdminAccount() {
   const email = nextEmail('admin');
-  const password = 'AdminPass1';
+  const password = 'Aa1' + require('node:crypto').randomBytes(16).toString('hex');
   const account = await User.create({
     name: 'Test Administrator',
     email,
@@ -731,5 +730,39 @@ describe('Checkpoint 5 and 6 - administrator reporting and safeguards', () => {
     const response = await request(app).get('/api/does-not-exist');
     assert.equal(response.status, 404);
     assert.equal(response.body.success, false);
+  });
+});
+
+describe('Additional frontend and database safeguards', () => {
+  test('health, invalid token, hidden secrets and profile ownership', async () => {
+    const health = await request(app).get('/api/health').expect(200);
+    assert.equal(health.body.database, 'connected');
+    await request(app).get('/.env').expect(404);
+    await request(app).get('/api/auth/me').set(auth('not.a.token')).expect(401);
+    const path = '/api/users/' + user.user._id;
+    await request(app).get(path).set(auth(secondUserToken)).expect(403);
+    await request(app).put(path).set(auth(secondUserToken)).send({ name: 'Other' }).expect(403);
+    const updated = await request(app).put(path).set(auth(userToken)).send({ name: 'Updated Customer' }).expect(200);
+    assert.equal(updated.body.user.name, 'Updated Customer');
+    assert.equal(updated.body.user.role, 'user');
+  });
+
+  test('database rejects a direct duplicate even without an API pre-check', async () => {
+    const show = await createShow();
+    await bookSeats({ showId: show._id, seats: ['A1'] }).then(r => assert.equal(r.status, 201));
+    const record = await Booking.findOne({ showId: show._id }).lean();
+    delete record._id;
+    await assert.rejects(Booking.collection.insertOne(record), { code: 11000 });
+  });
+
+  test('deleting a show while booking never leaves an orphan seat', async () => {
+    const show = await createShow();
+    const [purchase, removal] = await Promise.all([
+      bookSeats({ showId: show._id, seats: ['A1'] }),
+      request(app).delete('/api/shows/' + show._id).set(auth(adminToken))
+    ]);
+    assert.ok([[201,409],[404,200]].some(([a,b]) => purchase.status === a && removal.status === b),
+      JSON.stringify([purchase.status, removal.status]));
+    assert.equal(await Booking.countDocuments({ showId: show._id }), Number(Boolean(await Show.exists({ _id: show._id }))));
   });
 });

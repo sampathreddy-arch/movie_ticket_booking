@@ -327,11 +327,5 @@ Use this sequence for a smooth viva:
 5. **Limit Rule** — create 10-minute, 15-minute and 60-minute shows; attempt bookings (Checkpoint 5).
 6. **Data Rule** — book seats, duplicate request, simultaneous requests, rollback, cancel and rebook (Checkpoint 6).
 7. **Admin** — dashboard, booking management, user list (Checkpoints 4–6).
-8. **Automated evidence** — run `npm test` and show 38/38.
+8. **Automated evidence** — run `npm test` and show the current test summary.
 
-## Honest verification notes
-
-- All automated tests were executed locally and passed (38/38).
-- A live Atlas smoke test was executed in this workspace against a configured cluster and passed: `/api/health` database check, 24 seeded shows, seat-map deadline, guest 401 on show creation, administrator login and dashboard.
-- A live Atlas booking test also passed with a temporary account: registration, atomic 2-seat booking, duplicate-seat 409, history, cancellation, seat release and cleanup. The full write-heavy suite remains on the isolated in-memory replica set to avoid polluting the live database.
-- To verify a fresh Atlas deployment: set `MONGODB_URI`, run `npm run seed:admin`, `npm run seed:movies`, `npm start`, then run the Postman collection or point the test suite at a disposable Atlas database.

@@ -18,7 +18,7 @@ function validateAdminEnvironment() {
   }
   if (
     password.length < 8 ||
-    password.length > 72 ||
+    Buffer.byteLength(password) > 72 ||
     !/[a-z]/.test(password) ||
     !/[A-Z]/.test(password) ||
     !/\d/.test(password)
@@ -37,6 +37,7 @@ async function seedAdmin() {
 
   let admin = await User.findOne({ email }).select('+password');
   if (admin) {
+    if (admin.role !== 'admin') throw new Error('Email belongs to a customer. Choose a separate admin address.');
     admin.name = name;
     admin.role = 'admin';
     admin.password = password;

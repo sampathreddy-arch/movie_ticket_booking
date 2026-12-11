@@ -217,7 +217,7 @@
       ? ''
       : `<div class="mobile-nav-auth">
            <a class="btn btn-secondary btn-sm" href="${pagePath('login.html')}">Sign in</a>
-           <a class="btn btn-primary btn-sm" href="${pagePath('register.html')}">Join CineVault</a>
+           <a class="btn btn-primary btn-sm" href="${pagePath('register.html')}">Sign up</a>
          </div>`;
 
     const actions = user
@@ -241,13 +241,13 @@
            </div>
          </div>`
       : `<a class="btn btn-ghost btn-sm" href="${pagePath('login.html')}">Sign in</a>
-         <a class="btn btn-primary btn-sm" href="${pagePath('register.html')}">Join CineVault</a>`;
+         <a class="btn btn-primary btn-sm" href="${pagePath('register.html')}">Sign up</a>`;
 
     target.innerHTML = `
       <header class="site-header" id="siteHeader">
         <div class="container nav-wrap">
           <a class="brand" href="${homePath()}" aria-label="CineVault home">
-            <span class="brand-mark">C</span>
+            <svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><path fill="#fa3047" d="M1 5Q1 2 4 2H30Q33 2 33 5V12A4 4 0 0 0 33 20V27Q33 30 30 30H4Q1 30 1 27V20A4 4 0 0 0 1 12Z"/><path d="M13 9L24 16 13 23Z" fill="white"/></svg>
             <span class="brand-name">CINE<span>VAULT</span></span>
           </a>
           <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
@@ -322,7 +322,7 @@
           <div class="footer-main">
             <div class="footer-brand">
               <a class="brand" href="${homePath()}">
-                <span class="brand-mark">C</span>
+                <svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><path fill="#fa3047" d="M1 5Q1 2 4 2H30Q33 2 33 5V12A4 4 0 0 0 33 20V27Q33 30 30 30H4Q1 30 1 27V20A4 4 0 0 0 1 12Z"/><path d="M13 9L24 16 13 23Z" fill="white"/></svg>
                 <span class="brand-name">CINE<span>VAULT</span></span>
               </a>
               <p>A full-stack cinema booking experience built for LG1 Brief 50. Real shows, real seats and atomic reservations backed by MongoDB.</p>
@@ -453,7 +453,7 @@
           </div>
           <div class="movie-card-footer">
             <span>From <strong>${currency(show.ticketPrice)}</strong></span>
-            <span class="rating">★ 4.${(String(title).length % 5) + 4}</span>
+            <a class="all-link" href="/pages/shows.html?movie=${encodeURIComponent(title)}">Book →</a>
           </div>
         </div>
       </article>`;

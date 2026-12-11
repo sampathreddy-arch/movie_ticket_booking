@@ -46,7 +46,7 @@ app.use(
   })
 );
 
-const configuredOrigins = (process.env.CORS_ORIGINS || process.env.CLIENT_URL || process.env.RENDER_EXTERNAL_URL || '')
+const configuredOrigins = (process.env.CORS_ORIGINS || process.env.CLIENT_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:' + (process.env.PORT || 5000))
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
@@ -59,7 +59,7 @@ app.use(
       if (!origin || configuredOrigins.length === 0 || configuredOrigins.includes(origin)) {
         return callback(null, true);
       }
-      return callback(new Error('Origin is not allowed by CORS.'));
+      return callback(Object.assign(new Error('Origin is not allowed by CORS.'), { statusCode: 403 }));
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
@@ -100,7 +100,7 @@ if (process.env.NODE_ENV !== 'test') {
   app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 }
 
-app.use('/api/auth', authLimiter);
+app.use(['/api/auth/login', '/api/auth/register'], authLimiter);
 
 /**
  * Public health check used by checkpoint 1 and deployment monitors.

@@ -1,10 +1,10 @@
 {
-  "id": "9a1b6a9e-5d2a-4f3c-8d9e-cinevault-env",
+  "id": "01f1a083-108d-49a9-8e0b-1e0bd46093ad",
   "name": "CineVault - Local Development",
   "values": [
     { "key": "baseUrl", "value": "http://localhost:5000", "type": "default", "enabled": true },
-    { "key": "adminEmail", "value": "admin@example.com", "type": "default", "enabled": true },
-    { "key": "adminPassword", "value": "ChangeMe123!", "type": "secret", "enabled": true },
+    { "key": "adminEmail", "value": "", "type": "default", "enabled": true },
+    { "key": "adminPassword", "value": "", "type": "secret", "enabled": true },
     { "key": "userEmail", "value": "", "type": "default", "enabled": true },
     { "key": "userPassword", "value": "Password1", "type": "secret", "enabled": true },
     { "key": "secondUserEmail", "value": "", "type": "default", "enabled": true },

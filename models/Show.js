@@ -119,7 +119,7 @@ const showSchema = new mongoose.Schema(
     }
   },
   {
-    timestamps: true,
+    optimisticConcurrency: true, timestamps: true,
     toJSON: { virtuals: true },
     toObject: { virtuals: true }
   }

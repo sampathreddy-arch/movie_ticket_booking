@@ -174,7 +174,7 @@ All six members contributed to a working full-stack application. The table below
 - `middleware/validators.js`, `middleware/validationMiddleware.js` — express-validator rules and consistent 400 responses.
 - `middleware/errorMiddleware.js`, `utils/ApiError.js` — centralized error responses, 11000 → 409, production-safe stack handling.
 - `utils/sanitize.js` — recursive Mongo operator stripping.
-- `tests/integration.test.js` — 38 tests with `node:test`, Supertest and a `mongodb-memory-server` replica set.
+- `tests/integration.test.js` — integration tests with `node:test`, Supertest and a `mongodb-memory-server` replica set.
 - `postman/collection.json`, `postman/environment.json` — manual verification scripts.
 
 **Data Rule evidence**

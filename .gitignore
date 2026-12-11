@@ -1,26 +1,9 @@
-# Environment secrets
+﻿node_modules/
 .env
+.DS_Store
+npm-debug.log*
+coverage/
+.verification/
 .env.*
 !.env.example
-
-# Dependencies and logs
-node_modules/
-npm-debug.log*
-*.log
-
-# Test and runtime artifacts
-coverage/
-.mongodb-binaries/
-.mongodb-memory-server/
-test-results/
-postman/.postman_environment.local.json
-
-# Operating system / editor
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-
-# Build output
-dist/
-build/
+.local-db/

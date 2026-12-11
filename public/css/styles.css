@@ -3604,3 +3604,58 @@ main {
 }
 
 .print-heading { display: none; }
+
+/* Featured film and catalogue */
+:root { --accent:#ef263f; --accent-bright:#ff4559; --accent-soft:#ef263f20; }
+body[data-nav="home"] { background:#09090b; }
+body::before { display:none; }
+.brand-name { font:900 22px/1 "Segoe UI",sans-serif;letter-spacing:-1px; }
+.brand-name span,.all-link { color:#ff4054; }
+.btn-primary { background:#ed233d; box-shadow:none; }
+#spotlight { position:relative; isolation:isolate; background:#08090e; overflow:hidden; }
+#spotlight::before,#spotlight::after { content:""; position:absolute; inset:0; z-index:-1; }
+#spotlight::before { background:var(--art) center 44% / cover no-repeat; }
+#spotlight.portrait::before { background-size:auto 164%;background-position:84% 32%; }
+#spotlight::after { background:linear-gradient(90deg,#07080af5 0%,#07080ab3 28%,transparent 68%),linear-gradient(0deg,#09090b,transparent 23%); }
+#spotlight.portrait::after { background:linear-gradient(90deg,#08090e 36%,transparent 70%,#08090e 98%),linear-gradient(0deg,#09090b,transparent 22%); }
+.feature-inner { min-height:clamp(450px,37vw,585px);display:flex;align-items:center;position:relative;padding-block:54px 64px; }
+#featureCopy { max-width:570px;width:51%; }
+.feature-label { font-size:12px;text-transform:uppercase;letter-spacing:2.6px;font-weight:750;display:flex;gap:10px;align-items:center; }
+.feature-label::before { content:"";width:25px;height:3px;background:var(--accent); }
+#featureCopy h1 { font:normal clamp(52px,5.7vw,94px)/1.02 var(--font-display);letter-spacing:.01em;text-transform:uppercase;margin:17px 0 12px;text-wrap:balance;overflow-wrap:anywhere; }
+.film-facts { color:#fafafa;font-size:14px;font-weight:550; }
+.film-facts b { padding:0 9px;color:#fa394c; }
+#featureCopy p { color:#d1d1d5;max-width:475px;margin:17px 0 26px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden; }
+.feature-actions,.feature-controls,#position { display:flex;gap:12px;align-items:center; }
+.feature-actions .btn { border-radius:9px;min-height:49px;padding:0 24px;font-size:15px; }
+.feature-actions .btn-secondary { background:#ffffff14;backdrop-filter:blur(10px);border:1px solid #ffffff47; }
+.feature-controls { position:absolute;bottom:40px;right:0;gap:19px; }
+.feature-controls[hidden] { display:none; }
+.feature-controls button { color:white;background:#10101566;backdrop-filter:blur(8px);border:1px solid #ffffff52;width:40px;height:40px;border-radius:50%;font:28px/1 Arial;cursor:pointer;padding:0 0 4px; }
+.feature-controls button:hover { background:#ed233d; }
+#position { gap:7px; }
+#position i { width:7px;height:7px;border-radius:5px;background:#ffffff73; }
+#position .current { width:24px;background:#fa3047; }
+.section.catalogue { padding:30px 0 44px; }
+.catalogue .section-head { align-items:center; margin-bottom:22px; }
+#nowShowingTitle { font:750 clamp(24px,2.3vw,34px)/1.15 var(--font-body); letter-spacing:-.04em; border-left:4px solid #fa3047; padding-left:14px; margin:0; }
+.all-link { font-weight:650;font-size:14px; }
+.movie-card { border-radius:13px; }
+@media(min-width:1150px) { .catalogue .movie-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;} }
+@media(max-width:760px) {
+  #spotlight::before { background-position:72% top; background-size:auto 68%; }
+  #spotlight.portrait::before { background-position:50% 16%;background-size:cover; }
+  #spotlight::after,#spotlight.portrait::after { background:linear-gradient(0deg,#09090b 30%,#09090bab 52%,transparent 88%); }
+  .feature-inner { min-height:525px;padding:205px 0 70px;align-items:flex-end; }
+  #featureCopy {width:100%;}
+  #featureCopy h1 {font-size:clamp(40px,11vw,65px);margin:9px 0;}
+  #featureCopy p {font-size:14px;margin:11px 0 17px;}
+  .feature-actions .btn {min-height:45px;padding:0 14px;font-size:14px;}
+  .feature-controls {bottom:9px;right:auto;left:0;gap:15px;}
+  .feature-controls button {width:35px;height:35px;}
+  .catalogue .section-head {flex-direction:row;gap:4px;}
+  .all-link {font-size:12px;}
+  .film-facts {font-size:13px;}
+  .film-facts b {padding:0 4px;}
+  .brand-name { font-size:19px; }
+}

@@ -51,7 +51,7 @@ const getShows = asyncHandler(async (req, res) => {
 
   const [shows, total] = await Promise.all([
     Show.find(query)
-      .populate('createdBy', 'name email')
+      
       .sort({ showTime: 1 })
       .skip((page - 1) * limit)
       .limit(limit)
@@ -68,7 +68,7 @@ const getShows = asyncHandler(async (req, res) => {
 
 const getShow = asyncHandler(async (req, res) => {
   const show = await Show.findById(req.params.id)
-    .populate('createdBy', 'name email')
+    
     .lean({ virtuals: true });
   if (!show) throw new ApiError(404, 'Show not found.');
 
@@ -181,7 +181,8 @@ const deleteShow = asyncHandler(async (req, res) => {
     );
   }
 
-  await show.deleteOne();
+  const result = await Show.deleteOne({ _id: show._id, __v: show.__v });
+  if (!result.deletedCount) throw new ApiError(409, 'Show changed during deletion. Refresh and retry.');
   res.status(200).json({
     success: true,
     message: 'Show deleted successfully.'

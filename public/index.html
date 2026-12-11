@@ -15,40 +15,22 @@
   <div id="site-header"></div>
 
   <main id="main-content">
-    <section class="hero">
-      <div class="container hero-inner">
-        <div>
-          <div class="hero-kicker"><span class="dot"></span> Now booking · LG1 Brief 50</div>
-          <h1>YOUR NEXT<br>STORY STARTS <em>HERE.</em></h1>
-          <p class="hero-subtitle">Discover what's playing, pick your perfect seat and walk into the cinema with a digital ticket. A complete, database-backed booking experience.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="/pages/movies.html">Explore movies <span aria-hidden="true">→</span></a>
-            <a class="btn btn-secondary btn-lg" href="/pages/shows.html">Today's showtimes</a>
-          </div>
-          <div class="hero-stats">
-            <div class="hero-stat"><strong id="heroMovies">—</strong><span>Movies</span></div>
-            <div class="hero-stat"><strong id="heroShows">—</strong><span>Shows</span></div>
-            <div class="hero-stat"><strong id="heroTheatres">—</strong><span>Theatres</span></div>
-          </div>
-        </div>
-        <div class="hero-collage" aria-hidden="true">
-          <div class="hero-poster"><img src="/images/posters/silent-orbit.svg" alt=""></div>
-          <div class="hero-poster"><img src="/images/posters/last-horizon.svg" alt=""></div>
-          <div class="hero-poster"><img src="/images/posters/neon-city.svg" alt=""></div>
-          <div class="hero-poster-badge"><span>★ 4.9</span> Loved by moviegoers</div>
+    <section id="spotlight" aria-label="Featured movies">
+      <div class="container feature-inner">
+        <div id="featureCopy" aria-live="polite"><div class="skeleton skeleton-line"></div></div>
+        <div class="feature-controls" hidden>
+          <button id="previousFilm" aria-label="Previous movie">‹</button>
+          <span id="position"></span>
+          <button id="nextFilm" aria-label="Next movie">›</button>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="nowShowingTitle">
+    <section class="section catalogue" aria-labelledby="nowShowingTitle">
       <div class="container">
         <div class="section-head">
-          <div>
-            <span class="eyebrow">Now showing</span>
-            <h2 id="nowShowingTitle">Pick your next big screen</h2>
-            <p>Fresh releases, immersive sound and seats that are waiting for you.</p>
-          </div>
-          <a class="btn btn-secondary" href="/pages/movies.html">View all movies</a>
+          <h2 id="nowShowingTitle">Now Showing</h2>
+          <a class="all-link" href="/pages/movies.html">View all movies &nbsp; →</a>
         </div>
         <div id="homeMovies" aria-live="polite">
           <div class="movie-grid" aria-hidden="true">
@@ -77,38 +59,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="featuresTitle">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Built for the full journey</span>
-            <h2 id="featuresTitle">From discovery to the ticket stub</h2>
-          </div>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-card-label">01 · Discover</div>
-            <h3 class="mt-2">Search and filter</h3>
-            <p class="text-muted" style="font-size:.8rem;margin:8px 0 0">Browse by language and genre, then dive into movie details and theatre timings.</p>
-          </div>
-          <div class="stat-card">
-            <div class="stat-card-label">02 · Choose</div>
-            <h3 class="mt-2">Live seat map</h3>
-            <p class="text-muted" style="font-size:.8rem;margin:8px 0 0">Available, selected, booked and unavailable seats are always clear — with keyboard support.</p>
-          </div>
-          <div class="stat-card">
-            <div class="stat-card-label">03 · Reserve</div>
-            <h3 class="mt-2">Atomic booking</h3>
-            <p class="text-muted" style="font-size:.8rem;margin:8px 0 0">MongoDB transactions protect every seat. If one seat is taken, the whole booking is rolled back.</p>
-          </div>
-          <div class="stat-card">
-            <div class="stat-card-label">04 · Enjoy</div>
-            <h3 class="mt-2">Digital ticket</h3>
-            <p class="text-muted" style="font-size:.8rem;margin:8px 0 0">A unique booking ID, print-ready ticket and full booking history in your profile.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    
   </main>
 
   <div id="site-footer"></div>

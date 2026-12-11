@@ -19,7 +19,8 @@ function validateEnvironment() {
   }
 
   if (process.env.JWT_SECRET.length < 32) {
-    console.warn('Warning: JWT_SECRET should be at least 32 characters for production use.');
+    console.error('JWT_SECRET must be at least 32 characters.');
+    process.exit(1);
   }
   if (process.env.NODE_ENV === 'production' && (!process.env.CORS_ORIGINS || process.env.CORS_ORIGINS.includes('localhost'))) {
     console.warn('Warning: configure CORS_ORIGINS with your deployed frontend origin in production.');

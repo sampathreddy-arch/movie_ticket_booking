@@ -7,8 +7,7 @@ function notFound(req, _res, next) {
 
 /**
  * Varun Kumar (252U1R7094) - Checkpoint 6
- * Centralized, consistent error responses. Stack traces are only returned in
- * development; production responses never leak implementation details.
+ * Centralized responses keep stack traces out of the API.
  */
 function errorHandler(err, req, res, _next) {
   let statusCode = err.statusCode || 500;
@@ -22,6 +21,11 @@ function errorHandler(err, req, res, _next) {
       field: item.path,
       message: item.message
     }));
+  }
+
+  if (err.name === 'VersionError') {
+    statusCode = 409;
+    message = 'Show changed during editing. Refresh and retry.';
   }
 
   if (err.name === 'CastError') {
@@ -58,12 +62,11 @@ function errorHandler(err, req, res, _next) {
 
   const response = {
     success: false,
-    message: statusCode >= 500 && process.env.NODE_ENV === 'production'
+    message: statusCode >= 500 && !(err instanceof ApiError)
       ? 'An unexpected server error occurred. Please try again.'
       : message
   };
   if (details) response.errors = details;
-  if (process.env.NODE_ENV !== 'production' && err.stack) response.stack = err.stack;
 
   res.status(statusCode).json(response);
 }

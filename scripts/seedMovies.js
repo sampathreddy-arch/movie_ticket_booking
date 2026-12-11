@@ -14,7 +14,7 @@ const MOVIES = [
     movieName: 'The Last Horizon',
     description:
       'A deep-space navigator wakes from cryosleep to find her crew gone and a signal calling from beyond the edge of the known universe.',
-    posterUrl: '/images/posters/last-horizon.svg',
+    posterUrl: '/images/posters/last-horizon.jpg',
     genre: 'Sci-Fi / Adventure',
     language: 'English',
     duration: 128,
@@ -27,7 +27,7 @@ const MOVIES = [
     movieName: 'Monsoon Letters',
     description:
       'Two strangers exchange handwritten letters through a railway lost-and-found and discover a connection that spans cities, seasons and secrets.',
-    posterUrl: '/images/posters/monsoon-letters.svg',
+    posterUrl: '/images/posters/monsoon-letters.jpg',
     genre: 'Romance / Drama',
     language: 'Telugu',
     duration: 116,
@@ -40,7 +40,7 @@ const MOVIES = [
     movieName: 'Midnight Protocol',
     description:
       'A disgraced cyber analyst has one night to stop a blackout that will paralyse a city, while every agency in the country hunts her.',
-    posterUrl: '/images/posters/midnight-protocol.svg',
+    posterUrl: '/images/posters/midnight-protocol.jpg',
     genre: 'Thriller / Action',
     language: 'English',
     duration: 124,
@@ -53,7 +53,7 @@ const MOVIES = [
     movieName: 'Neon City',
     description:
       'In a rain-soaked megacity, a delivery rider and an underground DJ stumble onto a corporate conspiracy hidden inside a pop song.',
-    posterUrl: '/images/posters/neon-city.svg',
+    posterUrl: '/images/posters/neon-city.jpg',
     genre: 'Cyberpunk / Thriller',
     language: 'Hindi',
     duration: 132,
@@ -66,7 +66,7 @@ const MOVIES = [
     movieName: 'The Silent Orbit',
     description:
       'A lone maintenance engineer on a forgotten space station begins receiving messages from a version of herself who has not been born yet.',
-    posterUrl: '/images/posters/silent-orbit.svg',
+    posterUrl: '/images/posters/silent-orbit.jpg',
     genre: 'Sci-Fi / Mystery',
     language: 'English',
     duration: 109,
@@ -79,7 +79,7 @@ const MOVIES = [
     movieName: 'Crimson Route',
     description:
       'A former getaway driver is pulled back for one final run across three states, with a detective and a rival crew closing in.',
-    posterUrl: '/images/posters/crimson-route.svg',
+    posterUrl: '/images/posters/crimson-route.jpg',
     genre: 'Action / Crime',
     language: 'Tamil',
     duration: 121,
@@ -92,7 +92,7 @@ const MOVIES = [
     movieName: 'Echoes of Tomorrow',
     description:
       'A small-town archivist finds recordings of future conversations and must decide whether to change what she hears.',
-    posterUrl: '/images/posters/echoes-tomorrow.svg',
+    posterUrl: '/images/posters/echoes-tomorrow.jpg',
     genre: 'Drama / Mystery',
     language: 'Telugu',
     duration: 118,
@@ -105,7 +105,7 @@ const MOVIES = [
     movieName: 'Wildfire Season',
     description:
       'A volunteer firefighting crew and a wildlife photographer fight to save a mountain town during the worst fire season on record.',
-    posterUrl: '/images/posters/wildfire-season.svg',
+    posterUrl: '/images/posters/wildfire-season.jpg',
     genre: 'Adventure / Drama',
     language: 'Hindi',
     duration: 126,
@@ -192,3 +192,4 @@ seedMovies()
     await disconnectDB().catch(() => {});
     process.exit(1);
   });
+

@@ -34,7 +34,7 @@ async function createBooking({ userId, showId, seatNumbers }) {
 
   const groupId = createBookingId();
   const session = await mongoose.startSession();
-  let firstBooking = null;
+  let firstBooking, bookedShow;
 
   try {
     await session.withTransaction(
@@ -42,6 +42,8 @@ async function createBooking({ userId, showId, seatNumbers }) {
         const show = await Show.findById(showId).session(session);
         if (!show) throw new ApiError(404, 'Show not found.');
 
+        // Version the show in this transaction to conflict with concurrent edits and deletion.
+        await Show.updateOne({ _id: showId }, { $inc: { __v: 1 } }, { session, timestamps: false });
         const now = new Date();
         if (!isBookingOpen(show, now)) {
           throw new ApiError(400, bookingStatusMessage(show, now));
@@ -90,6 +92,7 @@ async function createBooking({ userId, showId, seatNumbers }) {
 
         const inserted = await Booking.create(documents, { session, ordered: true });
         firstBooking = inserted[0];
+        bookedShow = show;
 
         return inserted;
       },
@@ -122,7 +125,7 @@ async function createBooking({ userId, showId, seatNumbers }) {
     await session.endSession();
   }
 
-  const show = await Show.findById(showId).lean();
+  const show = bookedShow;
   return {
     bookingId: groupId,
     seats: normalizedSeats,
