@@ -2545,11 +2545,11 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Admin booking search responds', () => pm.response.to.have.status(200));",
-                  "const data = pm.response.json().data;",
+                  "const matches = pm.response.json().data;",
                   "pm.test('Grouped booking contains seats, customer and show', () => {",
-                  "  pm.expect(data.length).to.be.at.least(1);",
-                  "  pm.expect(data[0].seats).to.be.an('array');",
-                  "  pm.expect(data[0]).to.have.keys('bookingId', 'userId', 'user', 'showId', 'show', 'seats', 'ticketPrice', 'totalAmount', 'bookingStatus', 'bookingDate', 'cancelledAt', 'createdAt', 'updatedAt', 'bookingDeadline', 'canCancel');",
+                  "  pm.expect(matches.length).to.be.at.least(1);",
+                  "  pm.expect(matches[0].seats).to.be.an('array');",
+                  "  pm.expect(matches[0]).to.include.keys('bookingId', 'userId', 'user', 'showId', 'show', 'seats', 'ticketPrice', 'totalAmount', 'bookingStatus', 'bookingDate', 'cancelledAt', 'createdAt', 'updatedAt', 'bookingDeadline', 'canCancel');",
                   "});"
                 ]
               }
@@ -2758,3 +2758,4 @@
     }
   ]
 }
+

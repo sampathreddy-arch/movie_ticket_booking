@@ -46,7 +46,7 @@ app.use(
   })
 );
 
-const configuredOrigins = (process.env.CORS_ORIGINS || process.env.CLIENT_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:' + (process.env.PORT || 5000))
+const configuredOrigins = (process.env.CORS_ORIGINS || process.env.RENDER_EXTERNAL_URL || process.env.CLIENT_URL || 'http://localhost:' + (process.env.PORT || 5000))
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);

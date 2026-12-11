@@ -3659,3 +3659,4 @@ body::before { display:none; }
   .film-facts b {padding:0 4px;}
   .brand-name { font-size:19px; }
 }
+@media(min-width:901px) { .mobile-nav-auth { display:none; } }

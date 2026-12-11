@@ -8,7 +8,13 @@
 
   try {
     const response = await API.get('/shows', { query: { limit: 100 } });
-    const shows = response.data || [];
+    // Older Atlas demo shows use the original SVG filenames.
+    const shows = (response.data || []).map(show => {
+      if (/^\/images\/posters\/(crimson-route|echoes-tomorrow|last-horizon|midnight-protocol|monsoon-letters|neon-city|silent-orbit|wildfire-season)\.svg$/.test(show.posterUrl)) {
+        return { ...show, posterUrl: show.posterUrl.replace(/\.svg$/, '.jpg') };
+      }
+      return show;
+    });
     const movies = UI.groupShowsByMovie(shows);
 
     const banner = document.getElementById('spotlight');

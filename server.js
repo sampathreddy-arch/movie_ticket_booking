@@ -22,7 +22,7 @@ function validateEnvironment() {
     console.error('JWT_SECRET must be at least 32 characters.');
     process.exit(1);
   }
-  if (process.env.NODE_ENV === 'production' && (!process.env.CORS_ORIGINS || process.env.CORS_ORIGINS.includes('localhost'))) {
+  if (process.env.NODE_ENV === 'production' && !process.env.RENDER_EXTERNAL_URL && !process.env.CORS_ORIGINS) {
     console.warn('Warning: configure CORS_ORIGINS with your deployed frontend origin in production.');
   }
 }
@@ -37,7 +37,7 @@ async function start() {
     // the database-level Data Rule guarantee would not yet be active.
     await Promise.all([User.init(), Show.init(), Booking.init()]);
     const port = Number(process.env.PORT) || 5000;
-    const server = app.listen(port, () => {
+    const server = app.listen(port, process.env.RENDER ? '0.0.0.0' : undefined, () => {
       console.log('--------------------------------------------------');
       console.log(`Movie Ticket Booking System running at http://localhost:${port}`);
       console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);

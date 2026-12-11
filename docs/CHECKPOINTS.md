@@ -2,10 +2,7 @@
 
 This document maps each checkpoint to the implementation, the files that prove it, the Postman requests to run and the questions likely to be asked. It is written so any team member can demonstrate any checkpoint, while the owning member leads.
 
-**Verified locally**
-- `npm run check` → syntax check passed for **52** JavaScript files.
-- `npm test` → **38 / 38** integration tests passed against an in-memory MongoDB replica set (`node:test` + Supertest + `mongodb-memory-server`).
-- A live Atlas smoke test passed with a locally configured `MONGODB_URI`: health/connection, seeded catalogue, seat map deadline, guest 401, admin login and dashboard. Credentials remain local and are not committed. See `README.md` for setup.
+Use the README to start a seeded disposable database. For each demonstration, run the indicated requests with the imported Postman environment. The local replica set supports transactions. Verify the group Atlas connection separately.
 
 **Rules referenced throughout**
 
@@ -20,6 +17,16 @@ This document maps each checkpoint to the implementation, the files that prove i
 ## Checkpoint 1 — Project setup, server and database
 
 **Owner:** Jashwanth (252U1R7084)
+
+### Independent demonstration
+
+Run `npm start` in the project folder. Use Postman `GET /api/health`.
+
+No body.
+
+200, success true and database connected.
+
+In Data Explorer check the database name and seeded shows. Compare with the configured cluster without displaying the URI.
 
 ### What is implemented
 - Node.js + Express application with a clean module layout.
@@ -60,6 +67,16 @@ This document maps each checkpoint to the implementation, the files that prove i
 
 **Owner:** Sampath (252U1R7060)
 
+### Independent demonstration
+
+Run `node --test --test-name-pattern="registers a user" tests/integration.test.js` in the project folder. Use Postman `POST /api/auth/register`.
+
+`{"name":"Faculty Demo","email":"{{userEmail}}","password":"{{userPassword}}"}`
+
+201 with user and token. Repeating the same email gives 409.
+
+Filter users by the generated email. Verify one customer with a bcrypt hash and no plaintext password.
+
 ### What is implemented
 - `POST /api/auth/register` with name, email, password and optional phone.
 - `User` model with unique lowercase email, role enum, timestamps and a hidden password.
@@ -97,6 +114,16 @@ Folder **01 · Authentication and JWT**
 ## Checkpoint 3 — Login, JWT and sessions
 
 **Owner:** Manish (252U1R7070)
+
+### Independent demonstration
+
+Run `node --test --test-name-pattern="logs in" tests/integration.test.js` in the project folder. Use Postman `POST /api/auth/login`.
+
+`{"email":"{{userEmail}}","password":"{{userPassword}}"}`
+
+200 with token and user. Use folder 01 registration first for fresh credentials.
+
+Check the user ID matches the login response. Signing in must leave the password hash unchanged.
 
 ### What is implemented
 - `POST /api/auth/login` with bcrypt comparison and a generic failure message.
@@ -139,6 +166,16 @@ Folder **01 · Authentication and JWT**
 ## Checkpoint 4 — Access Rule (401 / 403 / admin)
 
 **Owner:** Y. Navadeep (252U1R7100)
+
+### Independent demonstration
+
+Start the seeded app and run folder 01 for fresh tokens. Use the administrator login request for admin actions. Run `node --test --test-name-pattern="Access Rule" tests/integration.test.js` in the project folder. Use Postman `POST /api/shows`.
+
+`{"movieName":"Postman Protocol {{$timestamp}}","description":"An administrator-only show created by the Postman collection.","posterUrl":"/images/posters/midnight-protocol.svg","genre":"Thriller / Test","language":"English","duration":118,"theatreName":"Postman Theatre","screenNumber":"Screen 7","showTime":"{{futureShowTime}}","ticketPrice":275,"seatLayout":{"rows":4,"seatsPerRow":6,"aisleAfter":3,"unavailableSeats":["D6"]}}`
+
+Send as guest, customer, then administrator. Expect 401, 403 and 201.
+
+Find the new show by returned ID. Check createdBy matches the admin and that rejected requests created nothing.
 
 ### What is implemented
 - `protect` → **401** when no token, invalid token or expired token.
@@ -193,6 +230,16 @@ Folder **04 · Booking, Data Rule and ownership**
 
 **Owner:** Mokshith (252U1R7074)
 
+### Independent demonstration
+
+Start the seeded app and run folder 01 for fresh tokens. Use the administrator login request for admin actions. Run `node --test --test-name-pattern="Limit Rule" tests/integration.test.js` in the project folder. Use Postman `POST /api/bookings`.
+
+`{"showId":"{{windowShowId}}","seatNumbers":["A1"]}`
+
+Use folder 05 to create a show ten minutes away. Expect 400. Repeat with openShowId for 201.
+
+Filter bookings by each show ObjectId. Only the open show should have a new active A1. Compare its bookingDate with showTime.
+
 ### What is implemented
 - Show schema with movie metadata, theatre, screen, time, price, seat layout and derived capacity.
 - Public catalogue with search, genre, language, status and pagination.
@@ -243,6 +290,16 @@ Folder **04 · Booking, Data Rule and ownership**
 
 **Owner:** Varun Kumar (252U1R7094)
 
+### Independent demonstration
+
+Start the seeded app and run folder 01 for fresh tokens. Use the administrator login request for admin actions. Run `npm test` in the project folder. Use Postman `POST /api/bookings`.
+
+`{"showId":"{{showId}}","seatNumbers":["D1","D2"]}`
+
+In folder 04 create the show and reserve D1 first. Expect 409 for the pair. Run the C1 race for one 201 and one 409.
+
+Inspect the active partial unique index in bookings. Filter by showId and active status. D1 and C1 occur once each and D2 is absent.
+
 ### What is implemented
 - Booking model stores one document per seat; seats bought together share a `bookingId`.
 - Partial unique compound index on `{ showId, seatNumber }` for `bookingStatus: 'active'`.
@@ -252,7 +309,7 @@ Folder **04 · Booking, Data Rule and ownership**
 - express-validator rules for every write endpoint, with field-level 400 responses.
 - Centralized error middleware: Mongoose validation, cast errors, duplicate keys, JWT errors, production-safe stacks.
 - Recursive MongoDB operator sanitization.
-- 38 integration tests covering all six checkpoints.
+- Integration tests covering all six checkpoints.
 - Complete Postman collection with automated assertions.
 
 ### Files to show
@@ -284,12 +341,7 @@ npm test
 ```
 Expected tail:
 
-```
-ℹ tests 38
-ℹ suites 6
-ℹ pass 38
-ℹ fail 0
-```
+Check that the test summary has zero failures and skips.
 
 Key test names:
 - `books multiple seats atomically under one booking ID`
