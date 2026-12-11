@@ -765,4 +765,20 @@ describe('Additional frontend and database safeguards', () => {
       JSON.stringify([purchase.status, removal.status]));
     assert.equal(await Booking.countDocuments({ showId: show._id }), Number(Boolean(await Show.exists({ _id: show._id }))));
   });
+
+  test('allows same-origin requests on deployed hosts and rejects untrusted cross-origin requests', async () => {
+    const sameOrigin = await request(app)
+      .get('/api/health')
+      .set('Host', 'cinevault-demo.vercel.app')
+      .set('Origin', 'https://cinevault-demo.vercel.app');
+    assert.equal(sameOrigin.status, 200);
+    assert.equal(sameOrigin.headers['access-control-allow-origin'], 'https://cinevault-demo.vercel.app');
+
+    const crossOrigin = await request(app)
+      .get('/api/health')
+      .set('Host', 'cinevault-demo.vercel.app')
+      .set('Origin', 'https://untrusted.example.com');
+    assert.equal(crossOrigin.status, 403);
+    assert.equal(crossOrigin.body.message, 'Origin is not allowed by CORS.');
+  });
 });

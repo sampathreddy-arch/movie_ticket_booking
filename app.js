@@ -7,6 +7,7 @@ const cookieParser = require('cookie-parser');
 const rateLimit = require('express-rate-limit');
 const mongoose = require('mongoose');
 
+const { connectDB } = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const showRoutes = require('./routes/showRoutes');
@@ -22,7 +23,7 @@ const app = express();
  * Express application setup, security headers, CORS, rate limiting, static
  * frontend hosting and API route composition.
  */
-if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
+if (process.env.NODE_ENV === 'production' || process.env.VERCEL) app.set('trust proxy', 1);
 app.disable('x-powered-by');
 
 app.use(
@@ -46,24 +47,51 @@ app.use(
   })
 );
 
-const configuredOrigins = (process.env.CORS_ORIGINS || process.env.RENDER_EXTERNAL_URL || process.env.CLIENT_URL || 'http://localhost:' + (process.env.PORT || 5000))
+const configuredOrigins = (
+  process.env.CORS_ORIGINS ||
+  process.env.RENDER_EXTERNAL_URL ||
+  process.env.CLIENT_URL ||
+  `http://localhost:${process.env.PORT || 5000}`
+)
   .split(',')
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
+/**
+ * Checks whether the browser Origin header matches the host serving the page.
+ * Browsers send Origin on same-origin POST/fetch requests, so same-host
+ * requests must be permitted regardless of localhost vs 127.0.0.1 or proxy URL.
+ */
+function isSameOriginRequest(origin, req) {
+  const hostHeader = (req.get('x-forwarded-host') || req.get('host') || '').split(',')[0].trim();
+  if (!hostHeader) return false;
+  try {
+    const parsed = new URL(origin);
+    return (parsed.protocol === 'http:' || parsed.protocol === 'https:') && parsed.host === hostHeader;
+  } catch {
+    return false;
+  }
+}
+
 app.use(
-  cors({
-    origin(origin, callback) {
-      // Same-origin requests have no Origin header. In development, allow local
-      // tools. Configure CORS_ORIGINS explicitly in production.
-      if (!origin || configuredOrigins.length === 0 || configuredOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(Object.assign(new Error('Origin is not allowed by CORS.'), { statusCode: 403 }));
-    },
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization']
+  cors((req, callback) => {
+    const origin = req.headers.origin;
+    const normalizedOrigin = origin ? origin.trim().replace(/\/+$/, '') : '';
+    const allowed =
+      !origin ||
+      isSameOriginRequest(normalizedOrigin, req) ||
+      configuredOrigins.includes(normalizedOrigin);
+
+    if (allowed) {
+      return callback(null, {
+        origin: true,
+        credentials: true,
+        methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+        allowedHeaders: ['Content-Type', 'Authorization']
+      });
+    }
+
+    return callback(Object.assign(new Error('Origin is not allowed by CORS.'), { statusCode: 403 }));
   })
 );
 
@@ -101,6 +129,20 @@ if (process.env.NODE_ENV !== 'test') {
 }
 
 app.use(['/api/auth/login', '/api/auth/register'], authLimiter);
+
+// Ensure MongoDB connects lazily in serverless runtimes (such as Vercel) where
+// app.js is invoked without server.js running startup bootstrap.
+app.use('/api', async (_req, _res, next) => {
+  if (process.env.NODE_ENV === 'test' || mongoose.connection.readyState === 1 || !process.env.MONGODB_URI) {
+    return next();
+  }
+  try {
+    await connectDB();
+    return next();
+  } catch (error) {
+    return next(error);
+  }
+});
 
 /**
  * Public health check used by checkpoint 1 and deployment monitors.
