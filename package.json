@@ -37,5 +37,9 @@
     "mongodb-memory-server": "^10.1.2",
     "nodemon": "^3.1.7",
     "supertest": "^7.0.0"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true,
+    "mongodb-memory-server@10.4.3": true
   }
 }
