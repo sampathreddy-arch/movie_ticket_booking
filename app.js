@@ -46,7 +46,7 @@ app.use(
   })
 );
 
-const configuredOrigins = (process.env.CORS_ORIGINS || process.env.CLIENT_URL || '')
+const configuredOrigins = (process.env.CORS_ORIGINS || process.env.CLIENT_URL || process.env.RENDER_EXTERNAL_URL || '')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
