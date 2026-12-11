@@ -4,6 +4,8 @@ LG1 · Brief 50 · Main records are **Users** and **Shows**.
 
 CineVault lets customers find films by title, genre, or language, choose a theatre and show, select up to ten seats, confirm a demo purchase, and print a digital ticket. Customers can manage their profile, check history, and cancel before showtime (no money changes hands). Administrators use the same login and a dedicated dashboard for scheduling, screen layouts, pricing, users, booking searches, activity, and reports.
 
+**Live demo:** [CineVault on Vercel](https://movie-ticket-booking-brown-beta.vercel.app/)
+
 See [API contracts](docs/API.md), [faculty demonstrations](docs/CHECKPOINTS.md), and [code ownership](docs/TEAM_ROLES.md).
 
 ---
