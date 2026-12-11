@@ -129,3 +129,5 @@ Run `npm run check` for JavaScript syntax and `npm test` for integration tests o
 - If a booking fails with 409 refresh the seat map. If it fails with 400 check the deadline and seat labels. For 429 wait for the rate window to reset.
 - Use `git status` and review staged files before pushing to the group's GitHub repository. Keep secrets local.
 - Possible extensions include waitlists, email confirmations, a separate theatre directory and accessible seat preferences.
+#   m o v i e _ t i c k e t _ b o o k i n g  
+ 
