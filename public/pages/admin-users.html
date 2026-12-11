@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>User management · CineVault Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar"></aside>
+    <div class="admin-workspace">
+      <header class="admin-topbar" id="admin-topbar"></header>
+      <main class="admin-main">
+        <div class="admin-page-head">
+          <div>
+            <h2>User management</h2>
+            <p>Search registered accounts, inspect profiles and remove abusive accounts.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" type="button" id="refreshUsersButton">Refresh list</button>
+        </div>
+
+        <div class="table-toolbar">
+          <div class="toolbar-filters">
+            <input class="input toolbar-search" id="userSearch" type="search" placeholder="Search name, email or phone…" aria-label="Search users">
+            <select class="select" id="userRoleFilter" aria-label="Filter by role">
+              <option value="all">All roles</option>
+              <option value="user">Customers</option>
+              <option value="admin">Administrators</option>
+            </select>
+          </div>
+          <span class="text-muted" id="userCount" style="font-size:.72rem">Loading…</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Account</th><th>Phone</th><th>Role</th><th>Joined</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="usersTableBody"><tr><td colspan="5" style="padding:30px;text-align:center;color:var(--muted)">Loading users…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="usersPagination"></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="userModalContainer"></div>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/admin-common.js"></script>
+  <script src="../js/admin-users.js"></script>
+</body>
+</html>

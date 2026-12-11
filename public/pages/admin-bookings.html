@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Booking management · CineVault Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar"></aside>
+    <div class="admin-workspace">
+      <header class="admin-topbar" id="admin-topbar"></header>
+      <main class="admin-main">
+        <div class="admin-page-head">
+          <div>
+            <h2>Booking management</h2>
+            <p>Search every reservation, inspect ticket groups and cancel when required.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" type="button" id="refreshBookingsButton">Refresh list</button>
+        </div>
+
+        <div class="table-toolbar">
+          <div class="toolbar-filters">
+            <input class="input toolbar-search" id="bookingAdminSearch" type="search" placeholder="Search booking ID, customer, movie or theatre…" aria-label="Search bookings">
+            <select class="select" id="bookingAdminStatus" aria-label="Filter booking status">
+              <option value="all">All statuses</option>
+              <option value="active">Active</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <span class="text-muted" id="bookingAdminCount" style="font-size:.72rem">Loading…</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Booking</th><th>Customer</th><th>Show</th><th>Seats</th><th>Amount</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="bookingsTableBody"><tr><td colspan="7" style="padding:30px;text-align:center;color:var(--muted)">Loading bookings…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="bookingsPagination"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/admin-common.js"></script>
+  <script src="../js/admin-bookings.js"></script>
+</body>
+</html>

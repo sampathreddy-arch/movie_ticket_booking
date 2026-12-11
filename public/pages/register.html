@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create your CineVault account and start booking movie tickets.">
+  <title>Create account · CineVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-nav="register">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main-content">
+    <section class="auth-page">
+      <div class="auth-card wide">
+        <div class="auth-head">
+          <div class="auth-icon" aria-hidden="true">✦</div>
+          <h1>JOIN CINEVAULT</h1>
+          <p>One account for every seat, show and ticket stub.</p>
+        </div>
+        <div class="form-alert" id="registerAlert" role="alert"></div>
+        <form id="registerForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="registerName">Full name <span class="required">*</span></label>
+              <input class="input" id="registerName" name="name" type="text" autocomplete="name" placeholder="Your full name" minlength="2" maxlength="80" required>
+              <p class="form-error" data-error-for="name"></p>
+            </div>
+            <div class="form-group">
+              <label for="registerPhone">Phone <span class="text-muted">(optional)</span></label>
+              <input class="input" id="registerPhone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" maxlength="20">
+              <p class="form-error" data-error-for="phone"></p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="registerEmail">Email address <span class="required">*</span></label>
+            <input class="input" id="registerEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <p class="form-error" data-error-for="email"></p>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="registerPassword">Password <span class="required">*</span></label>
+              <div class="password-wrap">
+                <input class="input" id="registerPassword" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+                <button class="password-toggle" type="button" data-toggle-password="registerPassword">Show</button>
+              </div>
+              <p class="form-hint">8–72 characters with uppercase, lowercase and a number.</p>
+              <p class="form-error" data-error-for="password"></p>
+            </div>
+            <div class="form-group">
+              <label for="registerConfirm">Confirm password <span class="required">*</span></label>
+              <div class="password-wrap">
+                <input class="input" id="registerConfirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Repeat your password" required>
+                <button class="password-toggle" type="button" data-toggle-password="registerConfirm">Show</button>
+              </div>
+              <p class="form-error" data-error-for="confirmPassword"></p>
+            </div>
+          </div>
+          <label class="checkbox mb-2">
+            <input type="checkbox" id="registerTerms" required>
+            <span>I understand this is a university academic demo and no real cinema ticket or payment is involved.</span>
+          </label>
+          <p class="form-error mb-2" id="termsError"></p>
+          <button class="btn btn-primary btn-lg btn-block" id="registerButton" type="submit">Create my account</button>
+        </form>
+        <div class="auth-footer">
+          Already have an account? <a id="loginLink" href="login.html">Sign in</a>
+        </div>
+        <div class="auth-aside-note">Registration always creates a normal user account. Administrator accounts are seeded securely by the project owner and cannot be self-registered.</div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/auth-pages.js"></script>
+</body>
+</html>

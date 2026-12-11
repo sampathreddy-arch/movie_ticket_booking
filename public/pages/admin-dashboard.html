@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Admin dashboard · CineVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar"></aside>
+    <div class="admin-workspace">
+      <header class="admin-topbar" id="admin-topbar"></header>
+      <main class="admin-main">
+        <div class="admin-page-head">
+          <div>
+            <h2>Overview</h2>
+            <p>A live snapshot of users, scheduled shows and seat reservations.</p>
+          </div>
+          <div class="flex gap-1">
+            <a class="btn btn-secondary btn-sm" href="admin-shows.html">Manage shows</a>
+            <a class="btn btn-primary btn-sm" href="admin-shows.html?new=1">+ Schedule show</a>
+          </div>
+        </div>
+
+        <div class="stats-grid five" id="statsGrid" aria-live="polite">
+          <div class="stat-card"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div>
+          <div class="stat-card"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div>
+          <div class="stat-card"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div>
+          <div class="stat-card"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div>
+          <div class="stat-card"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div>
+        </div>
+
+        <div class="admin-grid">
+          <section class="admin-panel" aria-labelledby="revenueTitle">
+            <div class="admin-panel-head">
+              <div><h3 id="revenueTitle">Booking revenue</h3><p>Active ticket value over the last 30 days</p></div>
+              <span class="status-badge active">MongoDB</span>
+            </div>
+            <div class="admin-panel-body">
+              <div id="revenueChart"><div class="page-loader"><span class="spinner"></span></div></div>
+            </div>
+          </section>
+          <div class="admin-panel">
+            <div class="admin-panel-head"><div><h3>Recent activity</h3><p>Latest bookings, users and shows</p></div></div>
+            <div class="admin-panel-body"><div id="recentActivity" class="activity-list"><div class="page-loader"><span class="spinner"></span></div></div></div>
+          </div>
+        </div>
+
+        <div class="admin-grid equal mt-2">
+          <section class="admin-panel" aria-labelledby="topMoviesTitle">
+            <div class="admin-panel-head">
+              <div><h3 id="topMoviesTitle">Top movies by revenue</h3><p>Active reservations only</p></div>
+              <a class="btn btn-ghost btn-sm" href="admin-bookings.html">All bookings</a>
+            </div>
+            <div class="admin-panel-body"><div id="topMovies"><div class="page-loader"><span class="spinner"></span></div></div></div>
+          </section>
+          <section class="admin-panel" aria-labelledby="quickTitle">
+            <div class="admin-panel-head"><div><h3 id="quickTitle">Quick actions</h3><p>Common administrative tasks</p></div></div>
+            <div class="admin-panel-body">
+              <div class="quick-actions">
+                <a class="quick-action" href="admin-shows.html"><span>Schedule or edit a show</span><span>→</span></a>
+                <a class="quick-action" href="admin-users.html"><span>View registered users</span><span>→</span></a>
+                <a class="quick-action" href="admin-bookings.html"><span>Search all bookings</span><span>→</span></a>
+                <a class="quick-action" href="/pages/movies.html"><span>Open public catalogue</span><span>→</span></a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="admin-panel mt-2" aria-labelledby="occupancyTitle">
+          <div class="admin-panel-head">
+            <div><h3 id="occupancyTitle">Upcoming occupancy</h3><p>Booked seats versus configured capacity</p></div>
+            <a class="btn btn-ghost btn-sm" href="admin-shows.html">View shows</a>
+          </div>
+          <div class="table-wrap" style="border:0;border-radius:0">
+            <table class="admin-table">
+              <thead><tr><th>Movie</th><th>Theatre</th><th>Show time</th><th>Booked</th><th>Capacity</th><th>Occupancy</th></tr></thead>
+              <tbody id="occupancyBody"><tr><td colspan="6" style="padding:30px;text-align:center;color:var(--muted)">Loading occupancy…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/admin-common.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

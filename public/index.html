@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CineVault — premium movie ticket booking with real shows, interactive seats and instant digital tickets.">
+  <title>CineVault · Movie Ticket Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-nav="home">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <div class="hero-kicker"><span class="dot"></span> Now booking · LG1 Brief 50</div>
+          <h1>YOUR NEXT<br>STORY STARTS <em>HERE.</em></h1>
+          <p class="hero-subtitle">Discover what's playing, pick your perfect seat and walk into the cinema with a digital ticket. A complete, database-backed booking experience.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="/pages/movies.html">Explore movies <span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary btn-lg" href="/pages/shows.html">Today's showtimes</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong id="heroMovies">—</strong><span>Movies</span></div>
+            <div class="hero-stat"><strong id="heroShows">—</strong><span>Shows</span></div>
+            <div class="hero-stat"><strong id="heroTheatres">—</strong><span>Theatres</span></div>
+          </div>
+        </div>
+        <div class="hero-collage" aria-hidden="true">
+          <div class="hero-poster"><img src="/images/posters/silent-orbit.svg" alt=""></div>
+          <div class="hero-poster"><img src="/images/posters/last-horizon.svg" alt=""></div>
+          <div class="hero-poster"><img src="/images/posters/neon-city.svg" alt=""></div>
+          <div class="hero-poster-badge"><span>★ 4.9</span> Loved by moviegoers</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="nowShowingTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Now showing</span>
+            <h2 id="nowShowingTitle">Pick your next big screen</h2>
+            <p>Fresh releases, immersive sound and seats that are waiting for you.</p>
+          </div>
+          <a class="btn btn-secondary" href="/pages/movies.html">View all movies</a>
+        </div>
+        <div id="homeMovies" aria-live="polite">
+          <div class="movie-grid" aria-hidden="true">
+            <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div>
+            <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div>
+            <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div>
+            <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="nextShowsTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Coming up</span>
+            <h2 id="nextShowsTitle">Next showtimes</h2>
+            <p>Choose a time and reserve your seats in under a minute.</p>
+          </div>
+          <a class="btn btn-ghost" href="/pages/shows.html">All showtimes →</a>
+        </div>
+        <div id="nextShows" class="show-group" aria-live="polite">
+          <div class="page-loader"><span class="spinner"></span><p>Loading showtimes…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="featuresTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Built for the full journey</span>
+            <h2 id="featuresTitle">From discovery to the ticket stub</h2>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-label">01 · Discover</div>
+            <h3 class="mt-2">Search and filter</h3>
+            <p class="text-muted" style="font-size:.8rem;margin:8px 0 0">Browse by language and genre, then dive into movie details and theatre timings.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">02 · Choose</div>
+            <h3 class="mt-2">Live seat map</h3>
+            <p class="text-muted" style="font-size:.8rem;margin:8px 0 0">Available, selected, booked and unavailable seats are always clear — with keyboard support.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">03 · Reserve</div>
+            <h3 class="mt-2">Atomic booking</h3>
+            <p class="text-muted" style="font-size:.8rem;margin:8px 0 0">MongoDB transactions protect every seat. If one seat is taken, the whole booking is rolled back.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">04 · Enjoy</div>
+            <h3 class="mt-2">Digital ticket</h3>
+            <p class="text-muted" style="font-size:.8rem;margin:8px 0 0">A unique booking ID, print-ready ticket and full booking history in your profile.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

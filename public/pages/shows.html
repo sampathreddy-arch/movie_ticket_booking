@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Choose a theatre and showtime at CineVault.">
+  <title>Showtimes · CineVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-nav="shows">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main-content">
+    <section class="section-tight" style="padding-top:54px">
+      <div class="container">
+        <span class="eyebrow">Showtimes</span>
+        <h1 style="font-family:var(--font-display);font-size:clamp(3.4rem,8vw,6rem);font-weight:400;margin-bottom:10px">CHOOSE YOUR SHOW</h1>
+        <p class="text-muted" style="max-width:650px;margin-bottom:28px">Pick a date and theatre, then choose a time. Every seat is unique and live availability is checked against the database.</p>
+
+        <form class="filter-bar" id="showFilters" role="search" aria-label="Filter showtimes">
+          <div class="filter-group">
+            <label for="showSearch">Search</label>
+            <input class="filter-control" id="showSearch" type="search" placeholder="Movie or theatre…" autocomplete="off">
+          </div>
+          <div class="filter-group">
+            <label for="showTheatre">Theatre</label>
+            <select class="filter-control" id="showTheatre"><option value="">All theatres</option></select>
+          </div>
+          <div class="filter-group">
+            <label for="showLanguage">Language</label>
+            <select class="filter-control" id="showLanguage"><option value="">All languages</option></select>
+          </div>
+          <div class="filter-group">
+            <label>&nbsp;</label>
+            <button class="btn btn-secondary" id="clearShowFilters" type="button" style="width:100%;min-height:42px">Reset filters</button>
+          </div>
+        </form>
+
+        <div class="show-date-tabs" id="showDateTabs" aria-label="Filter by date"></div>
+        <div class="filter-count"><span id="showCount">Loading showtimes…</span><span class="text-muted">All times shown in local time</span></div>
+        <div id="showResults" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/shows.js"></script>
+</body>
+</html>

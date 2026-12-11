@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to your CineVault account.">
+  <title>Sign in · CineVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-nav="login">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main-content">
+    <section class="auth-page">
+      <div class="auth-card">
+        <div class="auth-head">
+          <div class="auth-icon" aria-hidden="true">→</div>
+          <h1>WELCOME BACK</h1>
+          <p>Sign in to manage bookings and reserve your seats.</p>
+        </div>
+        <div class="form-alert" id="loginAlert" role="alert"></div>
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email address</label>
+            <input class="input" id="loginEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <p class="form-error" data-error-for="email"></p>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrap">
+              <input class="input" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+              <button class="password-toggle" type="button" data-toggle-password="loginPassword">Show</button>
+            </div>
+            <p class="form-error" data-error-for="password"></p>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" id="loginButton" type="submit">Sign in</button>
+        </form>
+        <div class="auth-footer">
+          New to CineVault? <a id="registerLink" href="register.html">Create an account</a>
+        </div>
+        <div class="auth-aside-note">
+          <strong>Administrators</strong> use this same secure login. Admin accounts are created only by the server-side <code>npm run seed:admin</code> script — never through public registration.
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/auth-pages.js"></script>
+</body>
+</html>

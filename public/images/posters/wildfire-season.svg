@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Wildfire Season poster">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b1206"/>
+      <stop offset="0.45" stop-color="#6e2908"/>
+      <stop offset="0.72" stop-color="#c25a12"/>
+      <stop offset="1" stop-color="#2a1307"/>
+    </linearGradient>
+    <radialGradient id="fire" cx="50%" cy="60%" r="50%">
+      <stop offset="0" stop-color="#ffd77a"/>
+      <stop offset="0.45" stop-color="#ff9a3c"/>
+      <stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b0d06"/>
+      <stop offset="1" stop-color="#060302"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#sky)"/>
+  <circle cx="300" cy="400" r="290" fill="url(#fire)" opacity=".85"/>
+  <circle cx="300" cy="430" r="98" fill="#ffd77a" opacity=".9"/>
+  <g fill="#1b0d06" opacity=".9">
+    <path d="M0 560 L45 470 L78 545 L120 440 L162 548 L205 490 L238 560 Z"/>
+    <path d="M362 560 L400 480 L438 552 L478 445 L516 542 L556 492 L600 560 Z"/>
+  </g>
+  <g stroke="#ff7a2f" stroke-width="3" fill="none" opacity=".8">
+    <path d="M80 620 q-18 -60 14 -108 q6 42 34 54 q28 -70 66 -94 q-8 58 18 86 q30 -42 58 -52 q-4 60 28 78 q24 -20 44 -24"/>
+  </g>
+  <path d="M0 640 Q150 610 300 626 T600 616 V900 H0 Z" fill="url(#ground)"/>
+  <g fill="#0a0503">
+    <path d="M80 720 l22 -80 l22 80 Z"/><path d="M120 736 l18 -62 l18 62 Z"/>
+    <path d="M470 720 l22 -80 l22 80 Z"/><path d="M510 736 l18 -62 l18 62 Z"/>
+  </g>
+  <g transform="translate(48 640)">
+    <text x="0" y="0" fill="#ffbd84" font-family="Arial, sans-serif" font-size="16" letter-spacing="7">CINEVAULT ORIGINAL</text>
+    <text x="0" y="86" fill="#fff4e6" font-family="Arial Black, Arial, sans-serif" font-size="64" letter-spacing="1">WILDFIRE</text>
+    <text x="0" y="152" fill="#fff4e6" font-family="Arial Black, Arial, sans-serif" font-size="64" letter-spacing="1">SEASON</text>
+    <text x="2" y="198" fill="#ffbd84" font-family="Arial, sans-serif" font-size="17" letter-spacing="4">WHEN THE MOUNTAIN BURNS, HEROES RISE</text>
+  </g>
+  <g transform="translate(48 846)" font-family="Arial, sans-serif" font-size="15" fill="#c09a7c">
+    <text x="0" y="0" letter-spacing="3">ADVENTURE / DRAMA</text>
+    <text x="504" y="0" text-anchor="end" letter-spacing="2">126 MIN</text>
+  </g>
+</svg>

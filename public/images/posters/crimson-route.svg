@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Crimson Route poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#120304"/>
+      <stop offset="0.5" stop-color="#2a0709"/>
+      <stop offset="1" stop-color="#090203"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff4646" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ff4646" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff6b4a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff6b4a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <circle cx="300" cy="300" r="240" fill="url(#glow)"/>
+  <circle cx="300" cy="300" r="92" fill="#ff6b4a" opacity=".9"/>
+  <circle cx="300" cy="300" r="92" fill="none" stroke="#ffd2c6" stroke-opacity=".5"/>
+  <path d="M300 208 L340 380 L260 380 Z" fill="#120304" opacity=".75"/>
+  <path d="M0 520 Q140 500 300 512 T600 500 V900 H0 Z" fill="#070102"/>
+  <path d="M120 900 L268 520 H332 L480 900 Z" fill="url(#road)" opacity=".35"/>
+  <g stroke="#ffd9cf" stroke-width="3" opacity=".72">
+    <line x1="300" y1="560" x2="300" y2="650"/><line x1="300" y1="690" x2="300" y2="790"/>
+  </g>
+  <g stroke="#ff6b4a" stroke-width="2" opacity=".55">
+    <path d="M0 560 H600"/><path d="M0 590 H600" stroke-opacity=".4"/>
+  </g>
+  <g transform="translate(48 630)">
+    <text x="0" y="0" fill="#ff9d88" font-family="Arial, sans-serif" font-size="16" letter-spacing="7">CINEVAULT ORIGINAL</text>
+    <text x="0" y="86" fill="#ffffff" font-family="Arial Black, Arial, sans-serif" font-size="66" letter-spacing="1">CRIMSON</text>
+    <text x="0" y="152" fill="#ffffff" font-family="Arial Black, Arial, sans-serif" font-size="66" letter-spacing="1">ROUTE</text>
+    <text x="2" y="198" fill="#ff9d88" font-family="Arial, sans-serif" font-size="17" letter-spacing="4">THREE STATES. ONE LAST RUN.</text>
+  </g>
+  <g transform="translate(48 846)" font-family="Arial, sans-serif" font-size="15" fill="#b08a84">
+    <text x="0" y="0" letter-spacing="3">ACTION / CRIME</text>
+    <text x="504" y="0" text-anchor="end" letter-spacing="2">121 MIN</text>
+  </g>
+</svg>

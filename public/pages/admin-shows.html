@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Show management · CineVault Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar"></aside>
+    <div class="admin-workspace">
+      <header class="admin-topbar" id="admin-topbar"></header>
+      <main class="admin-main">
+        <div class="admin-page-head">
+          <div>
+            <h2>Show management</h2>
+            <p>Schedule movies, configure auditorium layouts and manage ticket prices.</p>
+          </div>
+          <button class="btn btn-primary" type="button" id="addShowButton">+ Schedule show</button>
+        </div>
+
+        <div class="table-toolbar">
+          <div class="toolbar-filters">
+            <input class="input toolbar-search" id="showAdminSearch" type="search" placeholder="Search movie, theatre or screen…" aria-label="Search shows">
+            <select class="select" id="showAdminStatus" aria-label="Filter show status">
+              <option value="all">All statuses</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <span class="text-muted" id="showAdminCount" style="font-size:.72rem">Loading…</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Movie</th><th>Theatre / screen</th><th>Show time</th><th>Price</th><th>Seats</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="showsTableBody"><tr><td colspan="7" style="padding:30px;text-align:center;color:var(--muted)">Loading shows…</td></tr></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="showModalContainer"></div>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/admin-common.js"></script>
+  <script src="../js/admin-shows.js"></script>
+</body>
+</html>

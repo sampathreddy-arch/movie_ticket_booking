@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Echoes of Tomorrow poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1408"/>
+      <stop offset="0.55" stop-color="#332a12"/>
+      <stop offset="1" stop-color="#0d0b05"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="45%" r="50%">
+      <stop offset="0" stop-color="#ffe7a4"/>
+      <stop offset="0.5" stop-color="#dfa93c"/>
+      <stop offset="1" stop-color="#dfa93c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <circle cx="300" cy="330" r="230" fill="url(#sun)" opacity=".8"/>
+  <circle cx="300" cy="330" r="105" fill="#f6d17d" opacity=".92"/>
+  <g fill="none" stroke="#f6d17d" stroke-opacity=".55">
+    <circle cx="300" cy="330" r="150" stroke-width="1.5"/>
+    <circle cx="300" cy="330" r="195" stroke-width="1"/>
+    <circle cx="300" cy="330" r="240" stroke-width=".8"/>
+  </g>
+  <g stroke="#f6d17d" stroke-width="2.4" opacity=".85" stroke-linecap="round">
+    <path d="M60 520 Q90 480 120 520 T180 520 T240 520 T300 520 T360 520 T420 520 T480 520 T540 520"/>
+    <path d="M60 556 Q90 516 120 556 T180 556 T240 556 T300 556 T360 556 T420 556 T480 556 T540 556" opacity=".5"/>
+    <path d="M60 592 Q90 552 120 592 T180 592 T240 592 T300 592 T360 592 T420 592 T480 592 T540 592" opacity=".25"/>
+  </g>
+  <g transform="translate(48 640)">
+    <text x="0" y="0" fill="#e8c988" font-family="Arial, sans-serif" font-size="16" letter-spacing="7">CINEVAULT ORIGINAL</text>
+    <text x="0" y="82" fill="#fff8e7" font-family="Georgia, serif" font-size="58" font-style="italic">Echoes of</text>
+    <text x="0" y="148" fill="#fff8e7" font-family="Georgia, serif" font-size="58" font-style="italic">Tomorrow</text>
+    <text x="2" y="194" fill="#d8b972" font-family="Arial, sans-serif" font-size="17" letter-spacing="4">LISTEN CLOSELY. THE FUTURE IS SPEAKING.</text>
+  </g>
+  <g transform="translate(48 846)" font-family="Arial, sans-serif" font-size="15" fill="#b09a6a">
+    <text x="0" y="0" letter-spacing="3">DRAMA / MYSTERY</text>
+    <text x="504" y="0" text-anchor="end" letter-spacing="2">118 MIN</text>
+  </g>
+</svg>
