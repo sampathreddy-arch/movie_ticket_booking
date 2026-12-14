@@ -244,10 +244,15 @@ describe('Checkpoint 4 - Access Rule (401 guests, 403 normal users, admin allowe
     const update = await request(app)
       .put(`/api/shows/${create.body.show._id}`)
       .set(auth(adminToken))
-      .send({ ticketPrice: 375, movieName: 'Updated Test Movie' });
+      .send({
+        ticketPrice: 375,
+        movieName: 'Updated Test Movie',
+        seatLayout: { rows: 4, seatsPerRow: 6, aisleAfter: 3, unavailableSeats: ['D6', 'C2'] }
+      });
     assert.equal(update.status, 200);
     assert.equal(update.body.show.ticketPrice, 375);
     assert.equal(update.body.show.movieName, 'Updated Test Movie');
+    assert.equal(update.body.show.totalSeats, 22);
 
     const remove = await request(app)
       .delete(`/api/shows/${create.body.show._id}`)

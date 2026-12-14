@@ -125,8 +125,11 @@ const updateShow = asyncHandler(async (req, res) => {
   }
 
   if (req.body.seatLayout) {
+    const currentLayout = typeof show.seatLayout?.toObject === 'function'
+      ? show.seatLayout.toObject()
+      : show.seatLayout || {};
     const mergedLayout = validateSeatLayout({
-      ...show.seatLayout.toObject(),
+      ...currentLayout,
       ...req.body.seatLayout
     });
     await assertLayoutPreservesActiveBookings(show._id, mergedLayout);
