@@ -61,10 +61,11 @@ const userSchema = new mongoose.Schema(
   }
 );
 
-userSchema.pre('save', async function hashPassword(next) {
-  if (!this.isModified('password')) return next();
+// Mongoose 9 no longer passes a callback to document middleware. Returning a
+// promise tells Mongoose to wait for hashing to finish before saving.
+userSchema.pre('save', async function hashPassword() {
+  if (!this.isModified('password')) return;
   this.password = await bcrypt.hash(this.password, 12);
-  return next();
 });
 
 userSchema.methods.comparePassword = function comparePassword(candidatePassword) {

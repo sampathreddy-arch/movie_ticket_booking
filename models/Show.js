@@ -133,23 +133,23 @@ showSchema.virtual('isBookingOpen').get(function showIsBookingOpen() {
   return isBookingOpen(this);
 });
 
-showSchema.pre('validate', function normalizeLayout(next) {
+// Mongoose 9 no longer passes a callback to document middleware, so these
+// hooks complete by returning (or throwing) instead of calling next().
+showSchema.pre('validate', function normalizeLayout() {
   if (this.seatLayout) {
     this.seatLayout.unavailableSeats = normalizeSeatList(this.seatLayout.unavailableSeats);
     this.totalSeats = calculateTotalSeats(this.seatLayout);
   }
-  next();
 });
 
-showSchema.pre('validate', function validateUnavailableSeats(next) {
-  if (!this.seatLayout) return next();
+showSchema.pre('validate', function validateUnavailableSeats() {
+  if (!this.seatLayout) return;
   const invalid = (this.seatLayout.unavailableSeats || []).filter(
     (seat) => !isValidSeatLabel(seat, this.seatLayout)
   );
   if (invalid.length) {
-    return next(new Error(`Invalid unavailable seat label(s): ${invalid.join(', ')}`));
+    throw new Error(`Invalid unavailable seat label(s): ${invalid.join(', ')}`);
   }
-  return next();
 });
 
 showSchema.index({ showTime: 1, status: 1 });
